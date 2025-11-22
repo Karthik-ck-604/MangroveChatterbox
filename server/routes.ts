@@ -1,9 +1,8 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
 import { chatRequestSchema, chatResponseSchema } from "@shared/schema";
 import { findRelevantAnswer } from "./knowledge-base";
 
-export async function registerRoutes(app: Express): Promise<Server> {
+export function registerRoutes(app: Express): void {
   app.post("/api/chat", async (req, res) => {
     try {
       const validation = chatRequestSchema.safeParse(req.body);
@@ -31,8 +30,4 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Internal server error" });
     }
   });
-
-  const httpServer = createServer(app);
-
-  return httpServer;
 }

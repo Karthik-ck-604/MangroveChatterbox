@@ -1,4 +1,4 @@
-import { type KnowledgeEntry } from "@shared/schema";
+import { type KnowledgeEntry } from "../shared/schema";
 
 export const knowledgeBase: KnowledgeEntry[] = [
   {
